@@ -11,6 +11,8 @@ export const categories = [
   { name: "Lace Trims", slug: "lace-trims", image: "lace.png", icon: "lace-icon.png" },
 ];
 
+export const linenCategory = { name: "Linen Fabrics", slug: "fabrics/linen", image: "mockup/category-2.png" };
+
 export const products = [
   { slug: "floral-cotton", name: "Floral Cotton Fabric", category: "fabrics/cotton", image: "fabrics.png", unit: "yard", price: 450, material: "Cotton", color: "Pink", available: true },
   { slug: "printed-silk", name: "Printed Silk Fabric", category: "fabrics/silk", image: "printed.png", unit: "yard", price: 690, material: "Silk", color: "Blue", available: true },

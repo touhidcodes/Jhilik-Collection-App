@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { categories, findProducts, money, navigation, products } from "@/lib/store";
+import { categories, findProducts, linenCategory, money, navigation, products } from "@/lib/store";
 import { AddToCart, Cart } from "../cart-ui";
 import { ProductGrid } from "../store-ui";
 
@@ -28,7 +28,7 @@ type Query = Promise<Record<string, string | string[] | undefined>>;
 async function Listing({ path, query }: { path: string[]; query: Query }) {
   const section = path[0];
   const category = section === "shop" ? path.slice(1).join("/") : "";
-  const match = [...navigation.map(([name, slug]) => ({ name, slug })), ...categories.map((entry) => ({ ...entry, slug: `shop/${entry.slug}` }))].find((entry) => entry.slug === path.join("/"));
+  const match = [...navigation.map(([name, slug]) => ({ name, slug })), ...[...categories, linenCategory].map((entry) => ({ ...entry, slug: `shop/${entry.slug}` }))].find((entry) => entry.slug === path.join("/"));
   if (category && !match) notFound();
   const names: Record<string, string> = { shop: "Shop all", search: "Search", "new-arrivals": "New Arrivals", "special-offers": "Special Offers", "best-sellers": "Best Sellers" };
   const filters = new URLSearchParams();
@@ -63,6 +63,6 @@ export default async function StoreRoute({ params, searchParams }: { params: Pro
 
 export function generateStaticParams() {
   return ["shop", ...Object.keys(info), "cart", "checkout", "search", "new-arrivals", "special-offers", "best-sellers",
-    ...navigation.map(([, slug]) => slug), ...categories.map((item) => `shop/${item.slug}`), ...products.map((item) => `product/${item.slug}`)]
+    ...navigation.map(([, slug]) => slug), ...[...categories, linenCategory].map((item) => `shop/${item.slug}`), ...products.map((item) => `product/${item.slug}`)]
     .filter((route, i, list) => list.indexOf(route) === i).map((route) => ({ path: route.split("/") }));
 }

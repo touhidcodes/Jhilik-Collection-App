@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { money, products } from "@/lib/store";
 
@@ -17,6 +18,14 @@ function subscribe(callback: () => void) {
 }
 const snapshot = () => localStorage.getItem(key) ?? "[]";
 const serverSnapshot = () => "[]";
+
+export function CartLink() {
+  const count = read(useSyncExternalStore(subscribe, snapshot, serverSnapshot)).length;
+  return <Link className="header-cart" href="/cart" aria-label={`Shopping cart, ${count} items`}>
+    <Image src="/jhilik/mockup/cart.png" alt="" width={37} height={34} />
+    <span aria-hidden="true">{count}</span>
+  </Link>;
+}
 function read(value: string): Line[] {
   try {
     const rows = JSON.parse(value);
